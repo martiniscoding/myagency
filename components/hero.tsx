@@ -1,6 +1,5 @@
 import { ArrowRight } from "./icons";
 import { SolarSystem } from "./solar-system";
-import { Telemetry } from "./telemetry";
 
 const countries = [
   { code: "ca", name: "Canada", src: "/flags/ca.svg" },
@@ -32,19 +31,6 @@ export function Hero() {
 
       <div className="shell">
         <div className="relative pb-24 pt-[92px] text-center sm:pb-28 sm:pt-[110px] lg:pb-[132px] lg:pt-[104px] xl:pb-[156px] xl:pt-[122px]">
-          {/* telemetry readout */}
-          <div className="pointer-events-none absolute right-[3rem] top-[88px] xl:right-[6.8rem] xl:top-[118px] hidden items-start gap-2.5 lg:flex">
-            <svg
-              viewBox="0 0 24 24"
-              className="mt-[3px] h-5 w-5 text-ink/25"
-              fill="none"
-              aria-hidden="true"
-            >
-              <path d="M22 2 2 22" stroke="currentColor" strokeWidth="1" />
-            </svg>
-            <Telemetry />
-          </div>
-
           <h1
             id="hero-heading"
             className="mx-auto max-w-[18ch] text-balance text-[2.375rem] leading-[1.08] tracking-[-0.022em] sm:text-[3rem] md:max-w-[52rem] md:text-[3.75rem] lg:text-[4.25rem] lg:leading-[1.05] xl:text-[4.75rem] xl:leading-[1.04]"
