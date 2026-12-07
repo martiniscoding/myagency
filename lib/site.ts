@@ -47,7 +47,7 @@ export const siteConfig = {
     linkedin: "https://www.linkedin.com/company/yourstudio",
     github: "https://github.com/yourstudio",
   },
-  booking: "https://cal.com/yourstudio/30min",
+  booking: "https://cal.com/satyam-singh-qjrpo3/30min",
 } as const;
 
 export const nav = [

@@ -1,3 +1,5 @@
+import { siteConfig } from "@/lib/site";
+
 import { ArrowRight } from "./icons";
 import { SolarSystem } from "./solar-system";
 
@@ -53,7 +55,10 @@ export function Hero() {
           </p>
 
           <div className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row lg:mt-11">
-            <a href="#start" className="btn btn-primary w-full sm:w-auto">
+            <a
+              href={siteConfig.booking}
+              className="btn btn-primary w-full sm:w-auto"
+            >
               Start a project
               <ArrowRight className="h-[13px] w-[13px]" />
             </a>
