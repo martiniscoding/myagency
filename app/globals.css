@@ -1,0 +1,343 @@
+@import "tailwindcss";
+
+/* ------------------------------------------------------------------
+   Design tokens
+------------------------------------------------------------------ */
+@theme {
+  --color-ink: #0a1428;
+  --color-ink-80: #16213a;
+  --color-ink-60: #39415a;
+  --color-muted: #5b6478;
+  --color-muted-soft: #828b9e;
+
+  --color-blue: #2b55f5;
+  --color-blue-hover: #1e42dd;
+  --color-blue-soft: #e6ebfd;
+  --color-blue-mist: #f1f4fe;
+
+  --color-paper: #fdfdfe;
+  --color-haze: #f6f7f9;
+  --color-line: #e7e9ef;
+  --color-line-soft: #eff1f6;
+
+  --font-display: var(--font-instrument-serif), "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+
+  --shadow-card: 0 1px 2px rgb(10 20 40 / 0.04), 0 8px 24px -16px rgb(10 20 40 / 0.12);
+  --shadow-pop: 0 1px 2px rgb(10 20 40 / 0.05), 0 18px 40px -22px rgb(43 85 245 / 0.45);
+  --shadow-pill: 0 1px 2px rgb(10 20 40 / 0.06), 0 10px 24px -14px rgb(43 85 245 / 0.55);
+
+  --animate-marquee: marquee 44s linear infinite;
+  --animate-drift: drift 9s ease-in-out infinite;
+  --animate-pulse-dot: pulse-dot 2.4s ease-in-out infinite;
+}
+
+@keyframes marquee {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(-50%, 0, 0); }
+}
+
+@keyframes drift {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(0, -10px, 0); }
+}
+
+@keyframes orbit {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* Counter-rotates the planet inside the spinning box and undoes the
+   orbital plane's vertical squash, so each planet stays a circle. */
+@keyframes orbit-fix {
+  from { transform: rotate(0deg) scaleY(var(--unsquash)); }
+  to { transform: rotate(-360deg) scaleY(var(--unsquash)); }
+}
+
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.35; }
+}
+
+/* ------------------------------------------------------------------
+   Base
+------------------------------------------------------------------ */
+@layer base {
+  * {
+    border-color: var(--color-line);
+  }
+
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 6rem;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-synthesis-weight: none;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  ::selection {
+    background-color: color-mix(in srgb, var(--color-blue) 18%, transparent);
+    color: var(--color-ink);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-blue);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  h1, h2, h3 {
+    font-family: var(--font-display);
+    font-weight: 400;
+    letter-spacing: -0.015em;
+    color: var(--color-ink);
+  }
+}
+
+/* ------------------------------------------------------------------
+   Components
+------------------------------------------------------------------ */
+@layer components {
+  .shell {
+    width: 100%;
+    max-width: 80.5rem; /* 1288px — 1240px content column on a 1440 canvas */
+    margin-inline: auto;
+    padding-inline: 1.5rem;
+  }
+
+  .eyebrow {
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--color-muted-soft);
+  }
+
+  .display-italic {
+    font-style: italic;
+    color: var(--color-blue);
+  }
+
+  /* Pill buttons ------------------------------------------------- */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border-radius: 9999px;
+    font-size: 0.8125rem;
+    font-weight: 500;
+    line-height: 1;
+    padding: 0.8125rem 1.375rem;
+    white-space: nowrap;
+    transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1),
+      background-color 180ms ease, color 180ms ease, box-shadow 180ms ease,
+      border-color 180ms ease;
+  }
+
+  .btn:active { transform: translateY(1px); }
+
+  .btn-primary {
+    background-color: var(--color-blue);
+    color: #fff;
+    box-shadow: var(--shadow-pill);
+  }
+  .btn-primary:hover { background-color: var(--color-blue-hover); }
+
+  .btn-ghost {
+    background-color: #fff;
+    color: var(--color-ink);
+    border: 1px solid var(--color-line);
+    box-shadow: 0 1px 2px rgb(10 20 40 / 0.04);
+  }
+  .btn-ghost:hover {
+    border-color: color-mix(in srgb, var(--color-blue) 35%, var(--color-line));
+    color: var(--color-blue);
+  }
+
+  .btn-ink {
+    background-color: #0d1b2e;
+    color: #fff;
+    box-shadow: 0 1px 2px rgb(10 20 40 / 0.1), 0 14px 30px -18px rgb(10 20 40 / 0.8);
+  }
+  .btn-ink:hover { background-color: #16263f; }
+
+  /* Decorative backgrounds --------------------------------------- */
+  .grid-lines {
+    background-image:
+      linear-gradient(to right, rgb(10 20 40 / 0.045) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(10 20 40 / 0.045) 1px, transparent 1px);
+    background-size: 64px 64px;
+  }
+
+  .dot-grid {
+    background-image: radial-gradient(rgb(43 85 245 / 0.18) 1px, transparent 1px);
+    background-size: 10px 10px;
+  }
+
+  .hero-glow {
+    background:
+      radial-gradient(44rem 30rem at 50% 34%, rgb(43 85 245 / 0.10), transparent 68%),
+      radial-gradient(26rem 20rem at 78% 18%, rgb(43 85 245 / 0.07), transparent 70%),
+      radial-gradient(22rem 18rem at 18% 66%, rgb(43 85 245 / 0.06), transparent 72%);
+  }
+
+  /* ---------------- solar system ---------------- */
+  .solar {
+    position: absolute;
+    left: 50%;
+    top: 46%;
+    width: 1600px;
+    height: 900px;
+    margin-left: -800px;
+    margin-top: -450px;
+    -webkit-mask-image: radial-gradient(52% 54% at 50% 50%, #000 40%, transparent 96%);
+    mask-image: radial-gradient(52% 54% at 50% 50%, #000 40%, transparent 96%);
+  }
+
+  .orbit-plane {
+    position: absolute;
+    inset: 0;
+    transform: rotate(var(--tilt)) scaleY(var(--squash));
+  }
+
+  .orbit-spin {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: var(--d);
+    height: var(--d);
+    margin-left: calc(var(--d) / -2);
+    margin-top: calc(var(--d) / -2);
+    animation: orbit var(--dur) linear infinite;
+    animation-delay: var(--delay, 0s);
+    animation-direction: var(--dir, normal);
+  }
+
+  .orbit-fix {
+    position: absolute;
+    left: 50%;
+    top: 0;
+    width: var(--p);
+    height: var(--p);
+    margin-left: calc(var(--p) / -2);
+    margin-top: calc(var(--p) / -2);
+    transform: scaleY(var(--unsquash));
+    animation: orbit-fix var(--dur) linear infinite;
+    animation-delay: var(--delay, 0s);
+    animation-direction: var(--dir, normal);
+  }
+
+  .marquee-track {
+    display: flex;
+    width: max-content;
+    animation: var(--animate-marquee);
+  }
+
+  /* Same keyframes played backwards: the row travels left-to-right.
+     It starts at -50%, where two of the four groups still cover the
+     viewport, so the loop stays seamless in either direction. */
+  .marquee-reverse {
+    animation-direction: reverse;
+    animation-duration: 52s;
+  }
+
+  .marquee-mask {
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 4%, #000 96%, transparent);
+    mask-image: linear-gradient(to right, transparent, #000 4%, #000 96%, transparent);
+  }
+
+  .marquee-viewport:hover .marquee-track,
+  .marquee-viewport:focus-within .marquee-track {
+    animation-play-state: paused;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+
+  /* ---------------- solar system ---------------- */
+  .solar {
+    position: absolute;
+    left: 50%;
+    top: 46%;
+    width: 1600px;
+    height: 900px;
+    margin-left: -800px;
+    margin-top: -450px;
+    -webkit-mask-image: radial-gradient(52% 54% at 50% 50%, #000 40%, transparent 96%);
+    mask-image: radial-gradient(52% 54% at 50% 50%, #000 40%, transparent 96%);
+  }
+
+  .orbit-plane {
+    position: absolute;
+    inset: 0;
+    transform: rotate(var(--tilt)) scaleY(var(--squash));
+  }
+
+  .orbit-spin {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: var(--d);
+    height: var(--d);
+    margin-left: calc(var(--d) / -2);
+    margin-top: calc(var(--d) / -2);
+    animation: orbit var(--dur) linear infinite;
+    animation-delay: var(--delay, 0s);
+    animation-direction: var(--dir, normal);
+  }
+
+  .orbit-fix {
+    position: absolute;
+    left: 50%;
+    top: 0;
+    width: var(--p);
+    height: var(--p);
+    margin-left: calc(var(--p) / -2);
+    margin-top: calc(var(--p) / -2);
+    transform: scaleY(var(--unsquash));
+    animation: orbit-fix var(--dur) linear infinite;
+    animation-delay: var(--delay, 0s);
+    animation-direction: var(--dir, normal);
+  }
+
+  .marquee-track {
+    animation: none !important;
+    transform: none !important;
+  }
+
+  /* Freeze each planet at its own point on the orbit. The two rotations
+     still cancel, so the planets stay round. */
+  .orbit-spin {
+    animation: none !important;
+    transform: rotate(var(--start)) !important;
+  }
+
+  .orbit-fix {
+    animation: none !important;
+    transform: rotate(calc(-1 * var(--start))) scaleY(var(--unsquash)) !important;
+  }
+}
+
+@media print {
+  .no-print { display: none !important; }
+  body { background: #fff; }
+}
