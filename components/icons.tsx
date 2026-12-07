@@ -35,6 +35,40 @@ export function LogoMark({
   );
 }
 
+/**
+ * The full logo lockup mark: the same artwork as the browser tab icon
+ * (public/icon.svg) — rounded blue tile, white orbit mark.
+ * Keep the two in sync if either changes.
+ */
+export function LogoTile({
+  className = "",
+  ...props
+}: SVGProps<SVGSVGElement>) {
+  return (
+    <svg
+      viewBox="0 0 64 64"
+      aria-hidden="true"
+      focusable="false"
+      className={className}
+      {...props}
+    >
+      <rect width="64" height="64" rx="14" fill="currentColor" />
+      <g fill="none" stroke="#ffffff" strokeWidth="3.4">
+        <circle cx="32" cy="32" r="19" />
+        <ellipse
+          cx="32"
+          cy="32"
+          rx="29"
+          ry="11"
+          strokeWidth="2.6"
+          transform="rotate(-27 32 32)"
+        />
+      </g>
+      <circle cx="32" cy="32" r="6.8" fill="#ffffff" />
+    </svg>
+  );
+}
+
 export function ArrowRight({
   className = "",
   ...props

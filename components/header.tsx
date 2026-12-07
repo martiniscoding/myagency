@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { nav, siteConfig } from "@/lib/site";
-import { ArrowRight, LogoMark } from "./icons";
+import { ArrowRight, LogoTile } from "./icons";
 
 export function Header() {
   const [open, setOpen] = useState(false);
@@ -36,11 +36,11 @@ export function Header() {
         <div className="relative flex h-[72px] items-center justify-between">
           <a
             href="#top"
-            className="flex items-center gap-2.5"
+            className="flex items-center gap-3"
             aria-label={`${siteConfig.name} — home`}
           >
-            <LogoMark className="h-[18px] w-[18px] text-blue" />
-            <span className="font-mono text-[12.5px] font-bold tracking-[0.16em] text-ink">
+            <LogoTile className="h-[26px] w-[26px] text-blue" />
+            <span className="font-mono text-[14px] font-bold tracking-[0.16em] text-ink">
               {siteConfig.name}
             </span>
           </a>
