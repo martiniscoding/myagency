@@ -1,4 +1,4 @@
-# STUDIO_NAME — agency site
+# Skybench Labs — agency site
 
 A pixel-faithful build of the `Desktop — 1440` design, in **Next.js 16 (App Router)** +
 **Tailwind CSS v4**. One static page, no client-side data fetching, no CMS.

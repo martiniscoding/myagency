@@ -128,7 +128,7 @@ export function buildGraph() {
             name: "How fast can you ship a product?",
             acceptedAnswer: {
               "@type": "Answer",
-              text: "AI-assisted engineering means you click through working software in the first weeks, not after months of building.",
+              text: "A working MVP is in your hands within 3 weeks of scope sign-off. AI-assisted engineering means you click through working software in the first weeks, not after months of building.",
             },
           },
           {
@@ -153,6 +153,14 @@ export function buildGraph() {
             acceptedAnswer: {
               "@type": "Answer",
               text: "The senior designers and engineers who scope the project are the ones who build it.",
+            },
+          },
+          {
+            "@type": "Question",
+            name: "What happens after launch?",
+            acceptedAnswer: {
+              "@type": "Answer",
+              text: "Every launch includes one month of free maintenance — fixes, tweaks and questions answered — on top of the docs, CI and runbooks handed over with the code.",
             },
           },
         ],

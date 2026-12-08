@@ -1,6 +1,6 @@
 /**
  * Single source of truth for brand, copy and SEO.
- * Change STUDIO_NAME / domain here once and it propagates to every
+ * Change the name / domain here once and it propagates to every
  * page, metadata tag, structured-data block, sitemap entry and footer.
  */
 
@@ -15,9 +15,9 @@ import jeeSocietyRoadmap from "@/public/work/portal1.png";
 
 export const siteConfig = {
   /** Display name used across the UI and metadata. */
-  name: "STUDIO_NAME",
+  name: "Skybench Labs",
   /** Legal name used in structured data. */
-  legalName: "STUDIO_NAME",
+  legalName: "Skybench Labs",
   /** Short tagline — shown nowhere, used as the metadata title suffix. */
   tagline: "AI-native design + development partner",
   /** Canonical production origin. No trailing slash. */
@@ -135,7 +135,7 @@ export const comparison: ComparisonRow[] = [
   {
     label: "Speed",
     usual: "Months of building before you see anything real.",
-    ours: "AI-assisted engineering, so you click through working software in the first weeks.",
+    ours: "A working MVP in your hands within 3 weeks of scope sign-off.",
   },
   {
     label: "Who builds it",
@@ -143,14 +143,9 @@ export const comparison: ComparisonRow[] = [
     ours: "The senior designers and engineers who scope it are the ones who build it.",
   },
   {
-    label: "Pricing",
-    usual: "Hourly billing with no ceiling.",
-    ours: "A fixed scope and a fixed price, agreed before work starts.",
-  },
-  {
     label: "Communication",
-    usual: "A monthly status report.",
-    ours: "Weekly live demos and a shared channel with plain answers.",
+    usual: "A monthly status report from an account manager.",
+    ours: "You talk directly to the developers building your product — back and forth, every day, no middle layer.",
   },
   {
     label: "Ownership",
@@ -160,7 +155,12 @@ export const comparison: ComparisonRow[] = [
   {
     label: "After launch",
     usual: "A zip file and a goodbye.",
-    ours: "Docs, CI and runbooks your team can run with on day one.",
+    ours: "One month of maintenance free after launch — fixes, tweaks and questions answered.",
+  },
+  {
+    label: "How we treat it",
+    usual: "One more job on a board of twenty.",
+    ours: "We build your product like it’s our own, and we don’t call it done until we’d ship it under our own name.",
   },
 ];
 
