@@ -31,6 +31,7 @@
   --animate-marquee: marquee 44s linear infinite;
   --animate-drift: drift 9s ease-in-out infinite;
   --animate-pulse-dot: pulse-dot 2.4s ease-in-out infinite;
+  --animate-glow-blink: glow-blink 5.4s steps(1, end) infinite;
 }
 
 @keyframes marquee {
@@ -58,6 +59,34 @@
 @keyframes pulse-dot {
   0%, 100% { opacity: 1; }
   50% { opacity: 0.35; }
+}
+
+/* Loose-wire flicker for the two words the headline leans on. No text-shadow
+   anywhere: a glow halo softens the glyph edges and the headline reads blurry
+   at display size, so the stutter is carried by colour alone — pale dropout,
+   hot deep surge as the contact arcs back, steady again. Driven by
+   steps(1, end), so every change is a hard cut rather than a fade, and the
+   irregular stops keep it from reading as a metronome. */
+@keyframes glow-blink {
+  /* --- steady: the long lit stretch --- */
+  0% { color: var(--color-blue); }
+
+  /* --- first stutter --- */
+  58% { color: #a8b9ff; }
+  60% { color: #1733c9; }
+  62.5% { color: #a8b9ff; }
+
+  /* --- it catches, briefly --- */
+  64% { color: var(--color-blue); }
+
+  /* --- second, faster stutter --- */
+  69% { color: #b6c4ff; }
+  70% { color: #1733c9; }
+  71.5% { color: #9fb2ff; }
+
+  /* --- arcs back and holds --- */
+  73% { color: #1e42dd; }
+  76%, 100% { color: var(--color-blue); }
 }
 
 /* ------------------------------------------------------------------
@@ -125,6 +154,13 @@
   .display-italic {
     font-style: italic;
     color: var(--color-blue);
+  }
+
+  /* Base state is the lit state, so a frozen animation (reduced motion)
+     still shows the blue rather than plain ink. */
+  .glow-blink {
+    color: var(--color-blue);
+    animation: var(--animate-glow-blink);
   }
 
   /* Pill buttons ------------------------------------------------- */

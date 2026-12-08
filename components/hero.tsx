@@ -37,10 +37,11 @@ export function Hero() {
             id="hero-heading"
             className="mx-auto max-w-[18ch] text-balance text-[2.375rem] leading-[1.08] tracking-[-0.022em] sm:text-[3rem] md:max-w-[52rem] md:text-[3.75rem] lg:text-[4.25rem] lg:leading-[1.05] xl:text-[4.75rem] xl:leading-[1.04]"
           >
-            AI-native design + development partner for{" "}
-            <em className="display-italic">
-              startups &amp; SMEs.
-            </em>
+            AI-native <span className="glow-blink">design + development</span>{" "}
+            partner for{" "}
+            {/* Deliberately ink, not blue: the blue belongs to the
+                flickering words, so this half stays plain black. */}
+            <em className="italic text-ink">startups &amp; SMEs.</em>
           </h1>
 
           {/* hairline under the headline */}
