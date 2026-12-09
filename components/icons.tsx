@@ -93,6 +93,35 @@ export function ArrowRight({
   );
 }
 
+/**
+ * Double chevron, for the inset tile on the primary CTA. Heavier stroke
+ * than ArrowRight: it sits small inside the tile and needs the weight to
+ * hold up against the button's label.
+ */
+export function ChevronsRight({
+  className = "",
+  ...props
+}: SVGProps<SVGSVGElement>) {
+  return (
+    <svg
+      viewBox="0 0 16 16"
+      fill="none"
+      aria-hidden="true"
+      focusable="false"
+      className={className}
+      {...props}
+    >
+      <path
+        d="M3.5 3.75 7.75 8 3.5 12.25M8.75 3.75 13 8l-4.25 4.25"
+        stroke="currentColor"
+        strokeWidth="1.75"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
 export function CheckIcon({
   className = "",
   ...props

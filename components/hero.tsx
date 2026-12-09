@@ -1,6 +1,6 @@
 import { siteConfig } from "@/lib/site";
 
-import { ArrowRight } from "./icons";
+import { ChevronsRight } from "./icons";
 import { SolarSystem } from "./solar-system";
 
 const countries = [
@@ -58,10 +58,12 @@ export function Hero() {
           <div className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row lg:mt-11">
             <a
               href={siteConfig.booking}
-              className="btn btn-primary w-full sm:w-auto"
+              className="btn btn-primary btn-tiled w-full sm:w-auto"
             >
-              Start a project
-              <ArrowRight className="h-[13px] w-[13px]" />
+              <span aria-hidden="true" className="btn-tile">
+                <ChevronsRight className="h-[13px] w-[13px]" />
+              </span>
+              Book a free consultation call
             </a>
             <a href="#work" className="btn btn-ghost w-full sm:w-auto">
               See our work
