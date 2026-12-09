@@ -20,6 +20,16 @@
   --color-line: #e7e9ef;
   --color-line-soft: #eff1f6;
 
+  /* Hero palette — a neutral near-black and warm grey rather than the navy
+     ink used elsewhere. The promise pill carries the brand blue. */
+  --color-carbon: #111310;
+  --color-carbon-60: #585b55;
+
+  /* FAQ section — a warm off-white ground; the open row's toggle carries
+     the brand blue. */
+  --color-bone: #f2f2ed;
+
+  --font-grotesk: var(--font-grotesk-src), var(--font-inter), ui-sans-serif, system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
   --font-display: var(--font-instrument-serif), "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Times New Roman", serif;
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
   --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
@@ -238,6 +248,161 @@
     box-shadow: 0 1px 2px rgb(10 20 40 / 0.1), 0 14px 30px -18px rgb(10 20 40 / 0.8);
   }
   .btn-ink:hover { background-color: #16263f; }
+
+  /* Hero ---------------------------------------------------------- */
+
+  /* Flat black pill, carrying the same inset tile as the primary CTA. No
+     shadow: at this size the weight of the fill is the emphasis, and a
+     shadow under it competes with the headline. */
+  .btn-carbon {
+    background-color: var(--color-carbon);
+    color: #fff;
+    height: 50px;
+    padding-inline: 1.625rem;
+    font-size: 15px;
+  }
+  .btn-carbon:hover { background-color: #000; }
+
+  /* .btn-carbon's own inline padding would otherwise push an inset tile off
+     the pill's leading edge, so pull it back when the two are combined. */
+  .btn-carbon.btn-tiled { padding-left: 0.375rem; }
+
+  /* The tile scales with the taller hero pill: 38px tile + 2 x 6px margin
+     lands exactly on the 50px height, and .btn-carbon's own padding-inline
+     is re-stated here because it is declared after .btn-tiled and would
+     otherwise push the tile off the leading edge. */
+  .btn-carbon.btn-tiled {
+    padding-inline: 0.375rem 1.625rem;
+    padding-block: 0.375rem;
+    gap: 0.8125rem;
+  }
+
+  .btn-carbon .btn-tile {
+    width: 2.375rem;
+    height: 2.375rem;
+    /* Same ratio of radius to size as the 28px tile, so both read as the
+       same shape at two scales. */
+    border-radius: 1rem;
+  }
+
+  .btn-outline {
+    background-color: #fff;
+    color: var(--color-carbon);
+    border: 1px solid #e3e5e1;
+    height: 50px;
+    padding-inline: 1.625rem;
+    font-size: 15px;
+  }
+  .btn-outline:hover { border-color: #c7cac3; }
+
+  .badge-promise {
+    display: inline-flex;
+    align-items: center;
+    border-radius: 9999px;
+    background-color: var(--color-blue);
+    color: #fff;
+    padding: 0.46875rem 0.625rem;
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1;
+  }
+
+  /* Fanned deck of shipped work.
+
+     The whole arrangement is laid out at a 1440px design width and then
+     scaled by --u, so the fan keeps its exact proportions at every viewport
+     instead of re-stacking. Below ~590px the floor on --u takes over and the
+     outer cards simply bleed past the edges, which reads better than five
+     cards shrunk to thumbnails. */
+  .fan {
+    --u: max(0.42px, min(100vw, 1440px) / 1440);
+    position: relative;
+    height: calc(427 * var(--u));
+    overflow-x: clip;
+  }
+
+  .fan-card {
+    position: absolute;
+    left: 50%;
+    /* the centre card's own centre line */
+    top: calc(190 * var(--u));
+    width: calc(var(--w) * var(--u));
+    aspect-ratio: 560 / 356;
+    transform:
+      translate(-50%, -50%)
+      translate(calc(var(--x) * var(--u)), calc(var(--y) * var(--u)))
+      rotate(var(--r));
+    border-radius: calc(17 * var(--u));
+    overflow: hidden;
+    background-color: #fff;
+    box-shadow:
+      0 0 0 1px rgb(17 19 16 / 0.06),
+      0 calc(2 * var(--u)) calc(6 * var(--u)) rgb(17 19 16 / 0.04),
+      0 calc(18 * var(--u)) calc(44 * var(--u)) calc(-12 * var(--u)) rgb(17 19 16 / 0.18);
+  }
+
+  /* FAQ ----------------------------------------------------------- */
+
+  .faq-row { border-top: 1px solid rgb(17 19 16 / 0.12); }
+  .faq-row:last-child { border-bottom: 1px solid rgb(17 19 16 / 0.12); }
+
+  .faq-summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    cursor: pointer;
+    padding-block: 1.375rem;
+    font-size: 17px;
+    font-weight: 700;
+    line-height: 1.3;
+    color: var(--color-carbon);
+    list-style: none;
+  }
+  /* Safari still paints its own disclosure triangle without this. */
+  .faq-summary::-webkit-details-marker { display: none; }
+  .faq-summary:focus-visible {
+    outline: 2px solid var(--color-carbon);
+    outline-offset: 4px;
+    border-radius: 4px;
+  }
+
+  /* The toggle is drawn from two bars rather than a glyph, so the plus
+     becomes a minus by hiding one of them — no icon swap, no layout shift. */
+  .faq-toggle {
+    position: relative;
+    flex: none;
+    width: 1.75rem;
+    height: 1.75rem;
+    border-radius: 9999px;
+    transition: background-color 180ms ease;
+  }
+  .faq-toggle::before,
+  .faq-toggle::after {
+    content: "";
+    position: absolute;
+    inset: 50% auto auto 50%;
+    width: 11px;
+    height: 1.5px;
+    background-color: var(--color-carbon);
+    translate: -50% -50%;
+    transition: opacity 180ms ease, rotate 180ms ease;
+  }
+  .faq-toggle::after { rotate: 90deg; }
+
+  /* The open row's toggle fills with brand blue, so its bar flips to white
+     to hold contrast against it. */
+  details[open] > .faq-summary .faq-toggle { background-color: var(--color-blue); }
+  details[open] > .faq-summary .faq-toggle::before { background-color: #fff; }
+  details[open] > .faq-summary .faq-toggle::after { opacity: 0; rotate: 0deg; }
+
+  .faq-answer {
+    max-width: 44rem;
+    padding-bottom: 1.5rem;
+    font-size: 14.5px;
+    line-height: 1.6;
+    color: var(--color-carbon-60);
+  }
 
   /* Decorative backgrounds --------------------------------------- */
   .grid-lines {

@@ -5,6 +5,7 @@ import { Work } from "@/components/work";
 import { WhyUs } from "@/components/why-us";
 import { Pricing } from "@/components/pricing";
 import { CTA } from "@/components/cta";
+import { FAQ } from "@/components/faq";
 import { Footer } from "@/components/footer";
 import { siteConfig } from "@/lib/site";
 
@@ -26,6 +27,7 @@ export default function HomePage() {
         <WhyUs />
         <Pricing />
         <CTA />
+        <FAQ />
       </main>
       <Footer />
     </>

@@ -267,3 +267,41 @@ export const plans: Plan[] = [
     href: siteConfig.booking,
   },
 ];
+
+export type Faq = {
+  question: string;
+  answer: string;
+};
+
+/**
+ * Source of truth for the FAQ section AND the FAQPage structured data in
+ * lib/structured-data.tsx. Google requires the marked-up questions to match
+ * what the page actually shows, so both read from this one array.
+ */
+export const faqs: Faq[] = [
+  {
+    question: "How fast can you ship an MVP?",
+    answer:
+      "A working MVP is in your hands within 3 weeks of scope sign-off. Full products take about 5 weeks; larger builds 8 weeks or more.",
+  },
+  {
+    question: "Who owns the code and the design files?",
+    answer:
+      "You do. Your repo, your cloud, your IP, from the first commit — handed over with the design files, docs, CI and runbooks your team can run with on day one.",
+  },
+  {
+    question: "What happens after launch?",
+    answer:
+      "Every launch includes one month of free maintenance — fixes, tweaks and questions answered — on top of the docs, CI and runbooks handed over with the code.",
+  },
+  {
+    question: "Is the price fixed?",
+    answer:
+      "Yes. Every engagement starts with a fixed scope and a fixed price, agreed in writing before work starts. If the scope changes mid-project, we re-quote before building, never after.",
+  },
+  {
+    question: "Can you add AI or automations to a product we already have?",
+    answer:
+      "Often, yes. We start with a short audit of your stack, then scope the smallest change that earns its keep — a workflow, an assistant or a model in the loop — and build it alongside your existing code.",
+  },
+];

@@ -1,4 +1,4 @@
-import { plans, projects, siteConfig } from "./site";
+import { faqs, plans, projects, siteConfig } from "./site";
 
 const ORG_ID = `${siteConfig.url}/#organization`;
 const SITE_ID = `${siteConfig.url}/#website`;
@@ -122,48 +122,16 @@ export function buildGraph() {
       {
         "@type": "FAQPage",
         "@id": `${siteConfig.url}/#faq`,
-        mainEntity: [
-          {
-            "@type": "Question",
-            name: "How fast can you ship a product?",
-            acceptedAnswer: {
-              "@type": "Answer",
-              text: "A working MVP is in your hands within 3 weeks of scope sign-off. AI-assisted engineering means you click through working software in the first weeks, not after months of building.",
-            },
+        /* Built from the same `faqs` array the FAQ section renders, so the
+           markup always matches the questions visible on the page. */
+        mainEntity: faqs.map((faq) => ({
+          "@type": "Question",
+          name: faq.question,
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: faq.answer,
           },
-          {
-            "@type": "Question",
-            name: "How do you price projects?",
-            acceptedAnswer: {
-              "@type": "Answer",
-              text: "Every engagement starts with a fixed scope and a fixed price, agreed before work starts. Every project gets a written, fixed quote after a free 30-minute scoping call.",
-            },
-          },
-          {
-            "@type": "Question",
-            name: "Who owns the code?",
-            acceptedAnswer: {
-              "@type": "Answer",
-              text: "You do. Your repo, your cloud, your IP, from the first commit — handed over with docs, CI and runbooks your team can run with on day one.",
-            },
-          },
-          {
-            "@type": "Question",
-            name: "Who actually builds the product?",
-            acceptedAnswer: {
-              "@type": "Answer",
-              text: "The senior designers and engineers who scope the project are the ones who build it.",
-            },
-          },
-          {
-            "@type": "Question",
-            name: "What happens after launch?",
-            acceptedAnswer: {
-              "@type": "Answer",
-              text: "Every launch includes one month of free maintenance — fixes, tweaks and questions answered — on top of the docs, CI and runbooks handed over with the code.",
-            },
-          },
-        ],
+        })),
       },
     ],
   };

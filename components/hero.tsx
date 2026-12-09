@@ -1,77 +1,95 @@
-import { siteConfig } from "@/lib/site";
+import Image from "next/image";
+import type { CSSProperties } from "react";
+
+import { projects, siteConfig } from "@/lib/site";
 
 import { ChevronsRight } from "./icons";
-import { SolarSystem } from "./solar-system";
 
+/**
+ * Hero: a single black headline over a fanned deck of shipped work.
+ *
+ * The deck is laid out at a 1440px design width — every width, offset and
+ * rotation below is in those px — and `.fan` scales the whole arrangement
+ * with one factor, so the composition holds together at any viewport.
+ */
+
+type Card = {
+  slug: string;
+  /** Card width at the design width. */
+  w: number;
+  /** Horizontal offset from the centre card. */
+  x: number;
+  /** Vertical offset from the centre card's centre line. */
+  y: number;
+  /** Tilt. Negative leans the card's top to the right. */
+  r: number;
+  z: number;
+};
+
+/* Outermost first, so the centre card is painted last and sits on top. */
+const DECK: Card[] = [
+  { slug: "jee-society-careers", w: 360, x: -459, y: 30, r: 13, z: 10 },
+  { slug: "aidp", w: 360, x: 464, y: 30, r: -13, z: 10 },
+  { slug: "designlabs", w: 451, x: -282, y: 0, r: 6.5, z: 20 },
+  { slug: "calendia", w: 451, x: 282, y: 0, r: -6.5, z: 20 },
+  { slug: "jee-society-portal", w: 598, x: 0, y: 0, r: 0, z: 30 },
+];
+
+/* The studio's footprint, shown as flags under the hero's buttons. */
 const countries = [
   { code: "ca", name: "Canada", src: "/flags/ca.svg" },
   { code: "us", name: "United States", src: "/flags/us.svg" },
   { code: "in", name: "India", src: "/flags/in.svg" },
 ] as const;
 
+const bySlug = new Map(projects.map((project) => [project.slug, project]));
+
 export function Hero() {
   return (
     <section
       id="top"
       aria-labelledby="hero-heading"
-      className="relative isolate overflow-hidden border-b border-line-soft"
+      className="relative isolate overflow-hidden bg-white font-grotesk"
     >
-      {/* ---------- decorative background ---------- */}
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
-        <div className="absolute inset-0 hero-glow" />
-        <SolarSystem />
-        <div className="absolute inset-0 grid-lines opacity-[0.55] [mask-image:radial-gradient(60rem_40rem_at_50%_38%,#000,transparent_75%)]" />
-        {/* centre rule + container rules */}
-        <div className="absolute inset-y-0 left-1/2 w-px -translate-x-1/2 bg-ink/[0.05]" />
-        <div className="absolute inset-y-0 left-[max(0px,calc(50%-39rem))] hidden w-px bg-ink/[0.04] lg:block" />
-        <div className="absolute inset-y-0 right-[max(0px,calc(50%-39rem))] hidden w-px bg-ink/[0.04] lg:block" />
-        {/* floating markers */}
-        <span className="animate-drift absolute left-[14%] top-[66%] hidden h-[9px] w-[9px] rounded-full bg-blue shadow-[0_0_0_6px_rgba(43,85,245,0.10)] lg:block" />
-        <span className="animate-drift absolute left-[20.7%] top-[63.5%] hidden h-[7px] w-[7px] rounded-full border border-ink/20 [animation-delay:-3s] lg:block" />
-        <span className="animate-drift absolute right-[21%] top-[40%] hidden h-[7px] w-[7px] rounded-full border border-blue/40 [animation-delay:-6s] lg:block" />
-      </div>
-
       <div className="shell">
-        <div className="relative pb-24 pt-[92px] text-center sm:pb-28 sm:pt-[110px] lg:pb-[132px] lg:pt-[104px] xl:pb-[156px] xl:pt-[122px]">
-          <h1
-            id="hero-heading"
-            className="mx-auto max-w-[18ch] text-balance text-[2.375rem] leading-[1.08] tracking-[-0.022em] sm:text-[3rem] md:max-w-[52rem] md:text-[3.75rem] lg:text-[4.25rem] lg:leading-[1.05] xl:text-[4.75rem] xl:leading-[1.04]"
-          >
-            AI-native <span className="glow-blink">design + development</span>{" "}
-            partner for{" "}
-            {/* Deliberately ink, not blue: the blue belongs to the
-                flickering words, so this half stays plain black. */}
-            <em className="italic text-ink">startups &amp; SMEs.</em>
-          </h1>
-
-          {/* hairline under the headline */}
-          <div
-            aria-hidden="true"
-            className="mt-3 hidden h-px w-full bg-gradient-to-r from-transparent via-ink/[0.09] to-transparent lg:block"
-          />
-
-          <p className="mx-auto mt-7 max-w-[29rem] text-pretty text-[14.5px] leading-[1.6] text-muted sm:text-[15.5px] lg:mt-9">
-            Senior designers and engineers, sharper AI tooling, and
-            production-ready products in weeks — not quarters.
+        <div className="pt-10 text-center sm:pt-12 lg:pt-[48px]">
+          <p className="mb-[27px] flex justify-center">
+            <span className="badge-promise">
+              Fixed scope and price. Working MVP in 3 weeks.
+            </span>
           </p>
 
-          <div className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row lg:mt-11">
+          <h1
+            id="hero-heading"
+            className="mx-auto max-w-[20ch] font-grotesk text-[2.5rem] font-bold leading-[1.04] tracking-[-0.0333em] text-carbon sm:text-[3.25rem] md:max-w-[1000px] md:text-[4rem] lg:text-[72px]"
+          >
+            AI-native design + development partner for startups &amp; SMEs.
+          </h1>
+
+          <p className="mx-auto mt-[26px] max-w-[35.5rem] text-pretty text-[16px] leading-[26px] text-carbon-60 sm:text-[17.5px] sm:leading-[28px]">
+            Senior designers and engineers, sharper AI tooling, and
+            production-ready products in weeks, not quarters.
+          </p>
+
+          <div className="mt-7 flex flex-col items-center justify-center gap-[13px] sm:flex-row lg:mt-[29px]">
             <a
               href={siteConfig.booking}
-              className="btn btn-primary btn-tiled w-full sm:w-auto"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn btn-carbon btn-tiled w-full sm:w-auto"
             >
               <span aria-hidden="true" className="btn-tile">
-                <ChevronsRight className="h-[13px] w-[13px]" />
+                <ChevronsRight className="h-4 w-4" />
               </span>
-              Book a free consultation call
+              Book a free call
             </a>
-            <a href="#work" className="btn btn-ghost w-full sm:w-auto">
+            <a href="#work" className="btn btn-outline w-full sm:w-auto">
               See our work
             </a>
           </div>
 
           {/* global footprint */}
-          <div className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row sm:gap-3.5 lg:mt-11">
+          <div className="mt-[31px] flex flex-col items-center justify-center gap-3 sm:flex-row sm:gap-3.5">
             <ul className="flex items-center gap-1.5">
               {countries.map((country) => (
                 <li key={country.code} className="flex">
@@ -82,17 +100,54 @@ export function Hero() {
                     width={26}
                     height={18}
                     loading="eager"
-                    className="h-[18px] w-[26px] rounded-[3px] border border-ink/10 object-cover shadow-[0_1px_2px_rgb(10_20_40/0.08)]"
+                    className="h-[18px] w-[26px] rounded-[3px] border border-carbon/10 object-cover shadow-[0_1px_2px_rgb(17_19_16/0.08)]"
                   />
                 </li>
               ))}
             </ul>
             <p className="eyebrow">
-              Worked with <span className="text-ink/70">5+ countries</span>
+              Worked with <span className="text-carbon/70">5+ countries</span>
             </p>
           </div>
         </div>
       </div>
+
+      {/* ---------- fanned deck of shipped work ---------- */}
+      <div className="fan mt-[57px]">
+        {DECK.map((card) => {
+          const project = bySlug.get(card.slug);
+          if (!project) return null;
+
+          return (
+            <div
+              key={card.slug}
+              className="fan-card"
+              style={
+                {
+                  "--w": card.w,
+                  "--x": card.x,
+                  "--y": card.y,
+                  "--r": `${card.r}deg`,
+                  zIndex: card.z,
+                } as CSSProperties
+              }
+            >
+              <Image
+                src={project.image}
+                alt={project.alt}
+                fill
+                sizes="(max-width: 640px) 60vw, (max-width: 1024px) 40vw, 600px"
+                priority={card.z === 30}
+                className="object-cover object-top"
+              />
+            </div>
+          );
+        })}
+      </div>
+
+      <p className="shell mt-[45px] pb-20 text-center text-[16px] text-carbon-60 lg:pb-24">
+        Products shipped for teams in Canada, the United States and India.
+      </p>
     </section>
   );
 }
