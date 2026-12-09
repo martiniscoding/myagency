@@ -138,7 +138,7 @@ export function Footer() {
         <div className="@container mt-20 lg:mt-28">
           <p
             aria-hidden="true"
-            className="select-none whitespace-nowrap font-display text-[15.5cqw] leading-[0.82] tracking-[-0.02em] text-white/25"
+            className="select-none whitespace-nowrap font-display text-[15.5cqw] font-bold leading-[0.82] tracking-[-0.04em] text-white/25"
           >
             {siteConfig.name}
             <span className="text-white/45">.</span>

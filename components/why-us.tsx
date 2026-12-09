@@ -59,7 +59,7 @@ export function WhyUs() {
                 >
                   <th
                     scope="row"
-                    className="px-6 pb-1 pt-6 text-left align-middle font-display text-[17px] font-normal leading-tight text-ink md:px-7 md:py-6 lg:text-[19px] xl:text-[21px]"
+                    className="px-6 pb-1 pt-6 text-left align-middle font-display text-[17px] font-semibold leading-tight text-ink md:px-7 md:py-6 lg:text-[19px] xl:text-[21px]"
                   >
                     {row.label}
                   </th>

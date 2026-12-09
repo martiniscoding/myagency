@@ -1,35 +1,20 @@
 import type { Metadata, Viewport } from "next";
-import {
-  Inter,
-  Schibsted_Grotesk,
-  Instrument_Serif,
-  JetBrains_Mono,
-} from "next/font/google";
+import { Schibsted_Grotesk, JetBrains_Mono } from "next/font/google";
 import { siteConfig } from "@/lib/site";
 import { JsonLd } from "@/lib/structured-data";
 import "./globals.css";
 
-const inter = Inter({
-  subsets: ["latin"],
-  display: "swap",
-  variable: "--font-inter",
-  preload: true,
-});
-
-// The hero is set in Schibsted Grotesk, per the design's type spec.
+/**
+ * The whole site is set in Schibsted Grotesk, per the design's type spec —
+ * the hero's typeface, now carrying body copy and headings alike. The
+ * variable 400-900 axis covers every weight the page asks for, and the real
+ * italic means <em> is never synthesised into a slanted roman.
+ */
 const schibstedGrotesk = Schibsted_Grotesk({
   subsets: ["latin"],
-  display: "swap",
-  variable: "--font-grotesk-src",
-  preload: true,
-});
-
-const instrumentSerif = Instrument_Serif({
-  subsets: ["latin"],
-  weight: "400",
   style: ["normal", "italic"],
   display: "swap",
-  variable: "--font-instrument-serif",
+  variable: "--font-grotesk-src",
   preload: true,
 });
 
@@ -132,7 +117,7 @@ export default function RootLayout({
     <html
       lang="en"
       dir="ltr"
-      className={`${inter.variable} ${schibstedGrotesk.variable} ${instrumentSerif.variable} ${jetbrainsMono.variable}`}
+      className={`${schibstedGrotesk.variable} ${jetbrainsMono.variable}`}
       suppressHydrationWarning
     >
       <body className="min-h-screen antialiased">

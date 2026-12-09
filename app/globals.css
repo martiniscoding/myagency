@@ -29,9 +29,13 @@
      the brand blue. */
   --color-bone: #f2f2ed;
 
-  --font-grotesk: var(--font-grotesk-src), var(--font-inter), ui-sans-serif, system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
-  --font-display: var(--font-instrument-serif), "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Times New Roman", serif;
-  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+  /* One typeface for the whole page. --font-sans and --font-display are kept
+     as separate names so the roles stay readable at the call site, but both
+     resolve to Schibsted Grotesk: the site's type is now a weight scale on a
+     single family rather than a serif/sans pairing. */
+  --font-grotesk: var(--font-grotesk-src), ui-sans-serif, system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+  --font-display: var(--font-grotesk);
+  --font-sans: var(--font-grotesk);
   --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
 
   --shadow-card: 0 1px 2px rgb(10 20 40 / 0.04), 0 8px 24px -16px rgb(10 20 40 / 0.12);
@@ -134,10 +138,13 @@
     border-radius: 2px;
   }
 
+  /* Headings take the hero's treatment: grotesk at 700 with the tracking
+     pulled in, since a grotesk at display size needs the negative tracking
+     the serif did not. */
   h1, h2, h3 {
     font-family: var(--font-display);
-    font-weight: 400;
-    letter-spacing: -0.015em;
+    font-weight: 700;
+    letter-spacing: -0.025em;
     color: var(--color-ink);
   }
 }
@@ -161,6 +168,7 @@
     color: var(--color-muted-soft);
   }
 
+  /* Real italic, not a synthesised slant — the family ships one. */
   .display-italic {
     font-style: italic;
     color: var(--color-blue);

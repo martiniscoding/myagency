@@ -9,9 +9,11 @@ export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
 export default async function OpengraphImage() {
-  const [display, sans] = await Promise.all([
-    readFile(join(process.cwd(), "app/fonts/InstrumentSerif-Regular.ttf")),
-    readFile(join(process.cwd(), "app/fonts/Inter-Regular.ttf")),
+  /* Satori cannot read the woff2 that next/font serves the page, so the card
+     carries its own static TTFs of the same family the site is set in. */
+  const [regular, bold] = await Promise.all([
+    readFile(join(process.cwd(), "app/fonts/SchibstedGrotesk-Regular.ttf")),
+    readFile(join(process.cwd(), "app/fonts/SchibstedGrotesk-Bold.ttf")),
   ]);
 
   return new ImageResponse(
@@ -26,7 +28,7 @@ export default async function OpengraphImage() {
           background:
             "linear-gradient(135deg, #fdfdfe 0%, #f2f5fe 55%, #e6ebfd 100%)",
           padding: "72px 80px",
-          fontFamily: "Inter",
+          fontFamily: "Schibsted Grotesk",
         }}
       >
         <div style={{ display: "flex", alignItems: "center", gap: 18 }}>
@@ -56,12 +58,16 @@ export default async function OpengraphImage() {
             style={{
               display: "flex",
               flexDirection: "column",
-              fontFamily: "Instrument Serif",
-              fontSize: 86,
-              lineHeight: 1.08,
-              color: "#0a1428",
-              letterSpacing: -2,
-              maxWidth: 960,
+              fontFamily: "Schibsted Grotesk",
+              fontWeight: 700,
+              /* Sized to the grotesk, which sets much wider than the serif it
+                 replaced: at 80 the headline overflowed the box and the gap
+                 between the two spans on the second line collapsed. */
+              fontSize: 66,
+              lineHeight: 1.06,
+              color: "#111310",
+              letterSpacing: -2.1,
+              maxWidth: 1040,
             }}
           >
             <div style={{ display: "flex" }}>AI-native design + development</div>
@@ -100,8 +106,8 @@ export default async function OpengraphImage() {
     {
       ...size,
       fonts: [
-        { name: "Instrument Serif", data: display, weight: 400, style: "normal" },
-        { name: "Inter", data: sans, weight: 400, style: "normal" },
+        { name: "Schibsted Grotesk", data: regular, weight: 400, style: "normal" },
+        { name: "Schibsted Grotesk", data: bold, weight: 700, style: "normal" },
       ],
     },
   );

@@ -85,7 +85,7 @@ export function Pricing() {
 
                 {/* Lower panel: what's included, then the timeline */}
                 <div className="flex flex-col border-t border-line bg-haze p-6 lg:p-7">
-                  <h4 className="font-display text-[19px] font-normal tracking-[-0.015em] text-ink">
+                  <h4 className="font-display text-[19px] font-semibold tracking-[-0.02em] text-ink">
                     What&apos;s Included
                   </h4>
 
@@ -117,7 +117,7 @@ export function Pricing() {
 
                   {plan.timeline ? (
                     <div className="mt-auto pt-10">
-                      <h4 className="font-display text-[19px] font-normal tracking-[-0.015em] text-ink">
+                      <h4 className="font-display text-[19px] font-semibold tracking-[-0.02em] text-ink">
                         Timeline
                       </h4>
                       <p className="mt-3 text-[12px] leading-[1.5] text-ink underline underline-offset-4">
