@@ -55,7 +55,7 @@ export function Hero() {
         <div className="pt-10 text-center sm:pt-12 lg:pt-[48px]">
           <p className="mb-[27px] flex justify-center">
             <span className="badge-promise">
-              Fixed scope and price. Working MVP in 3 weeks.
+              Working MVP in 3 weeks.
             </span>
           </p>
 
