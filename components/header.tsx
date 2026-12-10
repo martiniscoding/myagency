@@ -4,15 +4,60 @@ import { useEffect, useState } from "react";
 import { nav, siteConfig } from "@/lib/site";
 import { ArrowRight, LogoTile } from "./icons";
 
+/** Bar height, matching --nav-h. */
+const NAV_H = 72;
+
+/**
+ * How the bar is backed, in the order you meet them scrolling down:
+ *
+ * clear — nothing has passed under the bar yet, so it carries no plate at
+ *   all and the hero's sky runs unbroken to the top of the page.
+ * glass — the hero is sliding under it. A white plate here would saw the sky
+ *   off at the bar, so instead it goes to glass: mostly transparent, and
+ *   leaning on blur to keep the headline from colliding with the nav.
+ * plate — past the sky, over the white page, where the bar needs to be a
+ *   solid surface of its own.
+ */
+type Backing = "clear" | "glass" | "plate";
+
 export function Header() {
   const [open, setOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
+  const [backing, setBacking] = useState<Backing>("clear");
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 8);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
+    /* Where the bar hands over to its solid plate, in page coordinates.
+       Measured rather than guessed, since the sky's height is a clamp on the
+       viewport width. The hand-off is set four fifths of the way down the
+       sky, where its fade has washed most of the blue out: both backings
+       look near enough the same there for the swap to pass unnoticed. */
+    let handover = NAV_H + 8;
+
+    const measure = () => {
+      const sky = document.querySelector(".hero-sky");
+      if (sky) {
+        const box = sky.getBoundingClientRect();
+        handover = box.top + window.scrollY + box.height * 0.8;
+      }
+    };
+
+    const update = () => {
+      const y = window.scrollY;
+      setBacking(y + NAV_H > handover ? "plate" : y > 8 ? "glass" : "clear");
+    };
+
+    const onResize = () => {
+      measure();
+      update();
+    };
+
+    measure();
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", onResize);
+    return () => {
+      window.removeEventListener("scroll", update);
+      window.removeEventListener("resize", onResize);
+    };
   }, []);
 
   useEffect(() => {
@@ -27,13 +72,15 @@ export function Header() {
   return (
     <header
       className={`no-print sticky top-0 z-50 w-full border-b transition-colors duration-300 ${
-        scrolled
+        open || backing === "plate"
           ? "border-line bg-white/85 backdrop-blur-xl"
-          : "border-transparent bg-white/70 backdrop-blur-md"
+          : backing === "glass"
+            ? "border-transparent bg-sky-glass backdrop-blur-[16px] backdrop-saturate-150"
+            : "border-transparent bg-transparent"
       }`}
     >
       <div className="shell">
-        <div className="relative flex h-[72px] items-center justify-between">
+        <div className="relative flex h-[var(--nav-h)] items-center justify-between">
           <a
             href="#top"
             className="flex items-center gap-3"
@@ -110,7 +157,7 @@ export function Header() {
       <div
         id="mobile-nav"
         hidden={!open}
-        className="border-t border-line bg-white md:hidden"
+        className="border-t border-line bg-white/95 backdrop-blur-xl md:hidden"
       >
         <nav aria-label="Mobile" className="shell py-4">
           <ul className="flex flex-col">

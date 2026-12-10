@@ -42,6 +42,10 @@
   --shadow-pop: 0 1px 2px rgb(10 20 40 / 0.05), 0 18px 40px -22px rgb(43 85 245 / 0.45);
   --shadow-pill: 0 1px 2px rgb(10 20 40 / 0.06), 0 10px 24px -14px rgb(43 85 245 / 0.55);
 
+  /* Height of the sticky bar. The hero's sky backdrop starts this far above
+     the hero so it runs unbroken behind the navbar. */
+  --nav-h: 72px;
+
   --animate-marquee: marquee 44s linear infinite;
   --animate-drift: drift 9s ease-in-out infinite;
   --animate-pulse-dot: pulse-dot 2.4s ease-in-out infinite;
@@ -56,6 +60,33 @@
 @keyframes drift {
   0%, 100% { transform: translate3d(0, 0, 0); }
   50% { transform: translate3d(0, -10px, 0); }
+}
+
+/* ---------------- birds ----------------
+
+   Three transforms on three nested elements, so none of them fight: the
+   outer one carries the bird across the sky, the middle one gives it a slow
+   rise and fall on the way, and the wings beat on the svg itself. Splitting
+   them means each can run at its own tempo. */
+@keyframes bird-cross {
+  from { transform: translate3d(-14vw, 0, 0); }
+  to   { transform: translate3d(114vw, 0, 0); }
+}
+
+@keyframes bird-bob {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50%      { transform: translate3d(0, calc(-1 * var(--bob)), 0); }
+}
+
+/* A wingbeat is fast down, slower up — hence the lopsided stops. Squashing
+   the whole glyph vertically reads as wings at this size; nothing here is
+   bigger than a thumbnail. */
+@keyframes bird-flap {
+  0%   { transform: scaleY(1); }
+  18%  { transform: scaleY(0.34); }
+  46%  { transform: scaleY(1.04); }
+  70%  { transform: scaleY(0.62); }
+  100% { transform: scaleY(1); }
 }
 
 @keyframes orbit {
@@ -303,16 +334,121 @@
   }
   .btn-outline:hover { border-color: #c7cac3; }
 
+  /* The hero's delivery promise. Built as the inverse of the tiled CTA
+     underneath it — there a white tile sits inside a carbon pill, here inside
+     a blue one — so the two read as one device. The lit dot is the only thing
+     moving in the hero, which is what earns it the eye. */
   .badge-promise {
     display: inline-flex;
     align-items: center;
+    gap: 0.5625rem;
+    border-radius: 9999px;
+    padding: 0.3125rem 1rem 0.3125rem 0.3125rem;
+    background-image: linear-gradient(
+      180deg,
+      #4169ff 0%,
+      var(--color-blue) 56%,
+      #2246d8 100%
+    );
+    color: #fff;
+    font-size: 13.5px;
+    font-weight: 600;
+    line-height: 1;
+    letter-spacing: -0.012em;
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.3),
+      0 1px 2px rgb(10 20 40 / 0.1),
+      0 10px 26px -12px rgb(43 85 245 / 0.75);
+  }
+
+  .badge-promise-lamp {
+    display: grid;
+    place-items: center;
+    width: 1.5rem;
+    height: 1.5rem;
+    flex: none;
+    border-radius: 9999px;
+    background-color: #fff;
+  }
+
+  .badge-promise-lamp::before {
+    content: "";
+    width: 0.4375rem;
+    height: 0.4375rem;
     border-radius: 9999px;
     background-color: var(--color-blue);
-    color: #fff;
-    padding: 0.46875rem 0.625rem;
-    font-size: 13px;
-    font-weight: 500;
-    line-height: 1;
+    animation: var(--animate-pulse-dot);
+  }
+
+  /* Sky backdrop behind the hero and the bar above it.
+
+     It is pulled up past the top of the page by the bar's height plus a
+     bleed, so the bar's hairline border, sub-pixel rounding and browser zoom
+     can't open a white line above the sky. Because the image is pinned with
+     object-top, that bleed just shows a little more sky, not a seam. */
+  .hero-sky {
+    --bleed: calc(var(--nav-h) + 1.5rem);
+    position: absolute;
+    inset-inline: 0;
+    top: calc(-1 * var(--bleed));
+    height: calc(clamp(34rem, 58vw, 56rem) + var(--bleed));
+    z-index: -10;
+    pointer-events: none;
+  }
+
+  /* Melts the sky into the white page before the deck of work begins. */
+  .hero-sky::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      to bottom,
+      transparent 50%,
+      rgb(255 255 255 / 0.75) 80%,
+      #fff 100%
+    );
+  }
+
+  /* The bar's backing while the hero's sky is still passing under it.
+     Tinted with the sky rather than white, so the bar reads as glass laid
+     over the sky instead of a band cutting across it — white at this
+     opacity draws a clear horizon line under the nav. */
+  .bg-sky-glass {
+    background-color: rgb(222 236 253 / 0.74);
+  }
+
+  /* A few sparrows crossing the hero sky.
+
+     They sit inside the sky layer, so they are behind every word on the page
+     and under its fade to white. Each bird is placed and paced by custom
+     properties set in the markup: --t how high it flies, --w how big it is
+     (which is also how near it is), --dur how long the crossing takes.
+     Negative delays mean the flock is already strung out across the sky on
+     first paint rather than filing in from the left edge. */
+  .bird {
+    position: absolute;
+    top: var(--t);
+    left: 0;
+    width: var(--w);
+    /* Solid ink: how faint each bird is, and so how far off it reads, is set
+       by its own opacity in the markup — dimming it twice over made the far
+       ones disappear on a bright screen. */
+    color: #111310;
+    animation: bird-cross var(--dur) linear var(--delay, 0s) infinite;
+    will-change: transform;
+  }
+
+  .bird-bob {
+    display: block;
+    animation: bird-bob var(--bob-dur, 7s) ease-in-out var(--delay, 0s)
+      infinite;
+  }
+
+  .bird svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    animation: bird-flap var(--flap, 0.42s) ease-in-out infinite;
   }
 
   /* Fanned deck of shipped work.
@@ -505,6 +641,9 @@
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
+
+  /* A bird that does not fly is a smudge in the sky, so take them away. */
+  .bird { display: none; }
 
   *,
   *::before,
