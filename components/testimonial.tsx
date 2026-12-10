@@ -29,11 +29,14 @@ export function Testimonial() {
       className="bg-haze py-20 lg:py-28"
     >
       <div className="shell">
-        <h2 id="testimonial-heading" className="sr-only">
-          What clients say
+        <h2
+          id="testimonial-heading"
+          className="text-[2rem] leading-[1.06] lg:text-[2.75rem] xl:text-[3.25rem]"
+        >
+          People who trusted us
         </h2>
 
-        <ul className="grid gap-5 md:grid-cols-2 lg:grid-cols-3 lg:gap-6">
+        <ul className="mt-10 grid gap-5 md:grid-cols-2 lg:mt-14 lg:grid-cols-3 lg:gap-6">
           {testimonials.map((item) => {
             const portrait = PORTRAITS[item.id];
 
