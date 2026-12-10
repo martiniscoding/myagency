@@ -190,7 +190,7 @@ export const plans: Plan[] = [
     name: "MVP Launch",
     summary: "Perfect for founders who want to validate fast",
     pricePrefix: "Starts at",
-    price: "$2,500",
+    price: "$1,500",
     features: [
       "Mobile app or Web app",
       "Core features only",
@@ -210,7 +210,7 @@ export const plans: Plan[] = [
     name: "Full Product",
     summary: "For founders ready to launch and scale",
     pricePrefix: "Starts at",
-    price: "$5,000",
+    price: "$4,000",
     features: [
       "Mobile app + Web app",
       "Full feature set",
@@ -232,7 +232,7 @@ export const plans: Plan[] = [
     name: "Scale Ready",
     summary: "For startups building serious products",
     pricePrefix: "Starts at",
-    price: "$7,000",
+    price: "$6,000",
     features: [
       "Everything in Full Product",
       "AI integration",
