@@ -4,60 +4,24 @@ import { useEffect, useState } from "react";
 import { nav, siteConfig } from "@/lib/site";
 import { ArrowRight, LogoTile } from "./icons";
 
-/** Bar height, matching --nav-h. */
-const NAV_H = 72;
-
-/**
- * How the bar is backed, in the order you meet them scrolling down:
- *
- * clear — nothing has passed under the bar yet, so it carries no plate at
- *   all and the hero's sky runs unbroken to the top of the page.
- * glass — the hero is sliding under it. A white plate here would saw the sky
- *   off at the bar, so instead it goes to glass: mostly transparent, and
- *   leaning on blur to keep the headline from colliding with the nav.
- * plate — past the sky, over the white page, where the bar needs to be a
- *   solid surface of its own.
- */
-type Backing = "clear" | "glass" | "plate";
+/** How far down the page the bar takes on its white plate. Short enough to
+    read as "as soon as you start scrolling", long enough that a trackpad
+    nudge at the very top does not flicker it. */
+const PLATE_AT = 48;
 
 export function Header() {
   const [open, setOpen] = useState(false);
-  const [backing, setBacking] = useState<Backing>("clear");
+  const [solid, setSolid] = useState(false);
 
   useEffect(() => {
-    /* Where the bar hands over to its solid plate, in page coordinates.
-       Measured rather than guessed, since the sky's height is a clamp on the
-       viewport width. The hand-off is set four fifths of the way down the
-       sky, where its fade has washed most of the blue out: both backings
-       look near enough the same there for the swap to pass unnoticed. */
-    let handover = NAV_H + 8;
+    /* The hero's sky bleeds up behind the bar, so at the top of the page the
+       bar carries no backing at all and the sky runs unbroken to the very
+       top. Past PLATE_AT it becomes a surface of its own. */
+    const update = () => setSolid(window.scrollY > PLATE_AT);
 
-    const measure = () => {
-      const sky = document.querySelector(".hero-sky");
-      if (sky) {
-        const box = sky.getBoundingClientRect();
-        handover = box.top + window.scrollY + box.height * 0.8;
-      }
-    };
-
-    const update = () => {
-      const y = window.scrollY;
-      setBacking(y + NAV_H > handover ? "plate" : y > 8 ? "glass" : "clear");
-    };
-
-    const onResize = () => {
-      measure();
-      update();
-    };
-
-    measure();
     update();
     window.addEventListener("scroll", update, { passive: true });
-    window.addEventListener("resize", onResize);
-    return () => {
-      window.removeEventListener("scroll", update);
-      window.removeEventListener("resize", onResize);
-    };
+    return () => window.removeEventListener("scroll", update);
   }, []);
 
   useEffect(() => {
@@ -72,11 +36,9 @@ export function Header() {
   return (
     <header
       className={`no-print sticky top-0 z-50 w-full border-b transition-colors duration-300 ${
-        open || backing === "plate"
-          ? "border-line bg-white/85 backdrop-blur-xl"
-          : backing === "glass"
-            ? "border-transparent bg-sky-glass backdrop-blur-[16px] backdrop-saturate-150"
-            : "border-transparent bg-transparent"
+        open || solid
+          ? "border-line bg-white/90 backdrop-blur-xl"
+          : "border-transparent bg-transparent"
       }`}
     >
       <div className="shell">

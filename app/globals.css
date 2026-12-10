@@ -62,33 +62,6 @@
   50% { transform: translate3d(0, -10px, 0); }
 }
 
-/* ---------------- birds ----------------
-
-   Three transforms on three nested elements, so none of them fight: the
-   outer one carries the bird across the sky, the middle one gives it a slow
-   rise and fall on the way, and the wings beat on the svg itself. Splitting
-   them means each can run at its own tempo. */
-@keyframes bird-cross {
-  from { transform: translate3d(-14vw, 0, 0); }
-  to   { transform: translate3d(114vw, 0, 0); }
-}
-
-@keyframes bird-bob {
-  0%, 100% { transform: translate3d(0, 0, 0); }
-  50%      { transform: translate3d(0, calc(-1 * var(--bob)), 0); }
-}
-
-/* A wingbeat is fast down, slower up — hence the lopsided stops. Squashing
-   the whole glyph vertically reads as wings at this size; nothing here is
-   bigger than a thumbnail. */
-@keyframes bird-flap {
-  0%   { transform: scaleY(1); }
-  18%  { transform: scaleY(0.34); }
-  46%  { transform: scaleY(1.04); }
-  70%  { transform: scaleY(0.62); }
-  100% { transform: scaleY(1); }
-}
-
 @keyframes orbit {
   from { transform: rotate(0deg); }
   to { transform: rotate(360deg); }
@@ -409,48 +382,6 @@
     );
   }
 
-  /* The bar's backing while the hero's sky is still passing under it.
-     Tinted with the sky rather than white, so the bar reads as glass laid
-     over the sky instead of a band cutting across it — white at this
-     opacity draws a clear horizon line under the nav. */
-  .bg-sky-glass {
-    background-color: rgb(222 236 253 / 0.74);
-  }
-
-  /* A few sparrows crossing the hero sky.
-
-     They sit inside the sky layer, so they are behind every word on the page
-     and under its fade to white. Each bird is placed and paced by custom
-     properties set in the markup: --t how high it flies, --w how big it is
-     (which is also how near it is), --dur how long the crossing takes.
-     Negative delays mean the flock is already strung out across the sky on
-     first paint rather than filing in from the left edge. */
-  .bird {
-    position: absolute;
-    top: var(--t);
-    left: 0;
-    width: var(--w);
-    /* Solid ink: how faint each bird is, and so how far off it reads, is set
-       by its own opacity in the markup — dimming it twice over made the far
-       ones disappear on a bright screen. */
-    color: #111310;
-    animation: bird-cross var(--dur) linear var(--delay, 0s) infinite;
-    will-change: transform;
-  }
-
-  .bird-bob {
-    display: block;
-    animation: bird-bob var(--bob-dur, 7s) ease-in-out var(--delay, 0s)
-      infinite;
-  }
-
-  .bird svg {
-    display: block;
-    width: 100%;
-    height: auto;
-    animation: bird-flap var(--flap, 0.42s) ease-in-out infinite;
-  }
-
   /* Fanned deck of shipped work.
 
      The whole arrangement is laid out at a 1440px design width and then
@@ -641,9 +572,6 @@
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-
-  /* A bird that does not fly is a smudge in the sky, so take them away. */
-  .bird { display: none; }
 
   *,
   *::before,

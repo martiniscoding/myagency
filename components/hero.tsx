@@ -35,44 +35,6 @@ const DECK: Card[] = [
   { slug: "jee-society-portal", w: 598, x: 0, y: 0, r: 0, z: 30 },
 ];
 
-/* The flock crossing the sky behind the headline.
-
-   Read as a group: the three at 17-20px are one loose band, the wide 26px
-   one is the near bird — nearer, so it crosses fastest — and the pale small
-   pair are far off and slow. Durations are deliberately not multiples of
-   each other, so the flock never re-forms the same arrangement twice.
-
-   Below about 14px the silhouette stops reading as a bird at all, so the
-   distant ones recede through opacity rather than size. */
-type Bird = {
-  /** How far down the sky layer it flies. */
-  t: string;
-  /** Wingspan — which also reads as how near the bird is. */
-  w: number;
-  /** Seconds for one crossing. */
-  dur: number;
-  /** Negative, so the flock is already spread across the sky on first paint. */
-  delay: number;
-  /** Rise and fall of the flight path. */
-  bob: number;
-  bobDur: number;
-  /** Seconds per wingbeat. Small birds beat faster. */
-  flap: number;
-  /** Stroke weight in px. Held constant under the flap by non-scaling-stroke,
-      so it is set per bird rather than left to scale with the wingspan. */
-  sw: number;
-  opacity: number;
-};
-
-const FLOCK: Bird[] = [
-  { t: "11%", w: 20, dur: 31, delay: -5, bob: 18, bobDur: 7.3, flap: 0.42, sw: 1.25, opacity: 0.5 },
-  { t: "15%", w: 17, dur: 34, delay: -9, bob: 14, bobDur: 6.1, flap: 0.36, sw: 1.15, opacity: 0.42 },
-  { t: "8%", w: 18, dur: 37, delay: -14, bob: 20, bobDur: 8.4, flap: 0.47, sw: 1.15, opacity: 0.46 },
-  { t: "23%", w: 26, dur: 26, delay: -19, bob: 24, bobDur: 9.2, flap: 0.52, sw: 1.35, opacity: 0.55 },
-  { t: "5%", w: 14, dur: 46, delay: -29, bob: 11, bobDur: 11, flap: 0.32, sw: 1, opacity: 0.3 },
-  { t: "19%", w: 15, dur: 41, delay: -36, bob: 13, bobDur: 10.3, flap: 0.34, sw: 1.05, opacity: 0.34 },
-];
-
 /* The studio's footprint, shown as flags under the hero's buttons. */
 const countries = [
   { code: "ca", name: "Canada", src: "/flags/ca.svg" },
@@ -100,41 +62,6 @@ export function Hero() {
           sizes="100vw"
           className="object-cover object-top"
         />
-
-        {FLOCK.map((bird, i) => (
-          <span
-            key={i}
-            className="bird"
-            style={
-              {
-                "--t": bird.t,
-                "--w": `${bird.w}px`,
-                "--dur": `${bird.dur}s`,
-                "--delay": `${bird.delay}s`,
-                "--bob": `${bird.bob}px`,
-                "--bob-dur": `${bird.bobDur}s`,
-                "--flap": `${bird.flap}s`,
-                opacity: bird.opacity,
-              } as CSSProperties
-            }
-          >
-            <span className="bird-bob">
-              {/* Two short, sharply swept wings dipping to a body notch —
-                  a small bird at distance, not a gull's long shallow arc.
-                  Anything more (a tail, a head) turns to mush by 20px. */}
-              <svg viewBox="0 0 24 10" fill="none" aria-hidden="true">
-                <path
-                  d="M1 9.4 Q7.2 0.6 11.2 6 Q12 6.9 12.8 6 Q16.8 0.6 23 9.4"
-                  stroke="currentColor"
-                  strokeWidth={bird.sw}
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  vectorEffect="non-scaling-stroke"
-                />
-              </svg>
-            </span>
-          </span>
-        ))}
       </div>
 
       <div className="shell">
