@@ -305,3 +305,35 @@ export const faqs: Faq[] = [
       "Often, yes. We start with a short audit of your stack, then scope the smallest change that earns its keep — a workflow, an assistant or a model in the loop — and build it alongside your existing code.",
   },
 ];
+
+export type Testimonial = {
+  /** Also the key the section looks up the portrait by. */
+  id: string;
+  quote: string;
+  name: string;
+  role: string;
+};
+
+export const testimonials: Testimonial[] = [
+  {
+    id: "sreyash-gupta",
+    quote:
+      "Skybench Labs made my career portal, and a few months later it was getting recommended by ChatGPT on searching how to make money as an IITian. Satyam is really a great dude.",
+    name: "Sreyash Gupta",
+    role: "Founder, JEEsociety — 100k+ subscribers",
+  },
+  {
+    id: "risabh",
+    quote:
+      "Satyam built my company's website in a week. Then I put him through round after round of changes — he would tell me it was done, I would come back with more, and he would just get them done. Every single one.",
+    name: "Risabh",
+    role: "Founder, DesignLabs",
+  },
+  {
+    id: "mark-visentin",
+    quote:
+      "Satyam designed and developed calendia.io. The UI is sleek, onboarding is seamless, and he stayed genuinely cooperative the whole way through. A great person to work with.",
+    name: "Mark Visentin",
+    role: "Former NHL player",
+  },
+];

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Header } from "@/components/header";
 import { Hero } from "@/components/hero";
 import { Work } from "@/components/work";
+import { Testimonial } from "@/components/testimonial";
 import { WhyUs } from "@/components/why-us";
 import { Pricing } from "@/components/pricing";
 import { CTA } from "@/components/cta";
@@ -26,6 +27,7 @@ export default function HomePage() {
         <Work />
         <WhyUs />
         <Pricing />
+        <Testimonial />
         <CTA />
         <FAQ />
       </main>

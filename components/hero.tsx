@@ -49,7 +49,7 @@ export function Hero() {
     <section
       id="top"
       aria-labelledby="hero-heading"
-      className="relative isolate overflow-hidden bg-white font-grotesk"
+      className="relative isolate overflow-hidden bg-white pb-20 font-grotesk lg:pb-24"
     >
       <div className="shell">
         <div className="pt-10 text-center sm:pt-12 lg:pt-[48px]">
@@ -144,10 +144,6 @@ export function Hero() {
           );
         })}
       </div>
-
-      <p className="shell mt-[45px] pb-20 text-center text-[16px] text-carbon-60 lg:pb-24">
-        Products shipped for teams in Canada, the United States and India.
-      </p>
     </section>
   );
 }
