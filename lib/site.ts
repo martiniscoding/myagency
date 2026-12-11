@@ -9,6 +9,7 @@ import type { StaticImageData } from "next/image";
 import aidp from "@/public/work/aidp.png";
 import buildlabs from "@/public/work/buildlabs.png";
 import calendia from "@/public/work/calendia.png";
+import calendiacalendar from "@/public/work/calendiacalender.png";
 import jeeSocietyCareers from "@/public/work/jee-society-careers.png";
 import jeeSocietyPortal from "@/public/work/portal2.png";
 import jeeSocietyRoadmap from "@/public/work/portal1.png";
@@ -113,6 +114,17 @@ export const projects: Project[] = [
       "The daily home for JEE aspirants — today’s plan, streaks, syllabus progress and the next mock test, all on one screen.",
     image: jeeSocietyPortal,
     alt: "The JEEsociety student app home screen, showing today’s study plan, a six-day streak and syllabus progress by subject.",
+  },
+  {
+    
+    slug: "calendiacalendar",
+    name: "calendiacalendar",
+    kind: "calendiacalendar",
+    description:
+      "The daily home for JEE aspirants — today’s plan, streaks, syllabus progress and the next mock test, all on one screen.",
+    image: calendiacalendar,
+    alt: "The JEEsociety student app home screen, showing today’s study plan, a six-day streak and syllabus progress by subject.",
+  
   },
   {
     slug: "jee-society-roadmap",
